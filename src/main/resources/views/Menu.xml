@@ -51,4 +51,16 @@
     <context name="jsonModel" expr="Agency"/>
   </action-view>
 
+  <menuitem name="menu-currency-rate" order="5" title="Currency Rates" icon="fa-money"/>
+
+  <menuitem name="menu-currency-rate-list" parent="menu-currency-rate"
+            title="Currency Rates"
+            action="action-currency-rate-view"/>
+
+  <action-view name="action-currency-rate-view" title="Currency Rates"
+               model="com.axelor.apps.currency.db.CurrencyRate">
+    <view type="grid" name="currency-rate-grid"/>
+    <view type="form" name="currency-rate-form"/>
+  </action-view>
+
 </object-views>
