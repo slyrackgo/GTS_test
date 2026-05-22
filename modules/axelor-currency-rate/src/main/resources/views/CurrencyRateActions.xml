@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://axelor.com/xml/ns/object-views https://axelor.com/xml/ns/object-views/object-views_8.2.xsd">
+
+    <action-method name="action.currency.rate.update">
+        <call class="com.axelor.apps.currency.web.CurrencyRateController" method="updateRates"/>
+    </action-method>
+
+    <scheduled-action name="scheduled.currency.rate.update" every="1d" startTime="09:00">
+        <action-method name="action.currency.rate.update"/>
+    </scheduled-action>
+
+</object-views>

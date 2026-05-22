@@ -20,7 +20,7 @@ allprojects {
 
   java {
     toolchain {
-      languageVersion = JavaLanguageVersion.of(21)
+      languageVersion = JavaLanguageVersion.of(23)
     }
   }
 
@@ -40,6 +40,7 @@ dependencies {
   implementation project(':modules:demo-sale')
   implementation project(':modules:demo-project')
   implementation project(':modules:demo-custom')
+  implementation project(':modules:axelor-currency-rate')
 }
 
 war {

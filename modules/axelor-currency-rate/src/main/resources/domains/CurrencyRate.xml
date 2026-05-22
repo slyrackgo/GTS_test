@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:schemaLocation="http://axelor.com/xml/ns/domain-models
+  https://axelor.com/xml/ns/domain-models/domain-models_7.0.xsd">
+
+    <module name="currency" package="com.axelor.apps.currency.db"/>
+
+    <entity name="CurrencyRate">
+        <string name="code" title="Kod valyuty" required="true"/>
+        <string name="name" title="Naimenovanie"/>
+        <integer name="nominal" title="Nominal"/>
+        <decimal name="rate" title="Kurs KGS" precision="18" scale="6"/>
+        <date name="rateDate" title="Data kursa" required="true"/>
+        <unique-constraint columns="code,rateDate"/>
+    </entity>
+
+</domain-models>

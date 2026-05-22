@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://axelor.com/xml/ns/object-views https://axelor.com/xml/ns/object-views/object-views_8.2.xsd">
+
+    <grid name="currency-rate-grid" title="Currency Rates" model="com.axelor.apps.currency.db.CurrencyRate">
+        <toolbar>
+            <button name="btnUpdateRates" title="Update Rates" onClick="action.currency.rate.update"/>
+        </toolbar>
+        <field name="code"/>
+        <field name="name"/>
+        <field name="nominal"/>
+        <field name="rate"/>
+        <field name="rateDate"/>
+    </grid>
+
+    <form name="currency-rate-form" title="Currency Rate" model="com.axelor.apps.currency.db.CurrencyRate">
+        <panel>
+            <field name="code"/>
+            <field name="name"/>
+            <field name="nominal"/>
+            <field name="rate"/>
+            <field name="rateDate"/>
+        </panel>
+    </form>
+
+    <action-view name="action.currency.rate.list" title="Currency Rates" model="com.axelor.apps.currency.db.CurrencyRate">
+        <view type="grid" name="currency-rate-grid"/>
+        <view type="form" name="currency-rate-form"/>
+    </action-view>
+
+</object-views>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://axelor.com/xml/ns/object-views https://axelor.com/xml/ns/object-views/object-views_8.2.xsd">
+
+    <menuitem name="menu-currency-rate" order="10" title="Currency Rates" icon="fa-money"/>
+
+    <menuitem name="menu-currency-rate-list" parent="menu-currency-rate"
+              title="Currency Rates"
+              action="action-currency-rate-view"/>
+
+    <action-view name="action-currency-rate-view" title="Currency Rates"
+                 model="com.axelor.apps.currency.db.CurrencyRate">
+        <view type="grid" name="currency-rate-grid"/>
+        <view type="form" name="currency-rate-form"/>
+    </action-view>
+
+</object-views>
+
