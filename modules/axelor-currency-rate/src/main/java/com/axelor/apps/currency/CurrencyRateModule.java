@@ -16,7 +16,5 @@ public class CurrencyRateModule extends JpaModule {
     protected void configure() {
         super.configure();
         bind(CurrencyRateService.class).to(CurrencyRateServiceImpl.class);
-        bind(CurrencyRateRepository.class);
-        bind(CurrencyRateController.class);
     }
 }

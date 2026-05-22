@@ -49,3 +49,11 @@ node_modules
 # EXCEPTION: don't ignore my-home/.env
 !my-home/.env
 my-home/dist
+
+
+axelor-config.properties
+
+build.gradle
+gradle.properties
+settings.gradle
+./modules/axelor-currency-rate/src/main/resources/axelor-config.properties

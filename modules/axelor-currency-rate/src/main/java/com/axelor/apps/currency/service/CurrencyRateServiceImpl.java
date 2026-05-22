@@ -1,6 +1,6 @@
 package com.axelor.apps.currency.service;
 
-import com.axelor.apps.currency.db.repo.CurrencyRateRepository;
+import com.axelor.apps.currency.db.repo.CurrencyRateService;
 
 import com.axelor.apps.currency.db.CurrencyRate;
 import com.axelor.db.Query;
@@ -12,23 +12,25 @@ import org.w3c.dom.*;
 import javax.xml.parsers.*;
 import java.io.InputStream;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 
 public class CurrencyRateServiceImpl implements CurrencyRateService {
 
     private static final Logger log = LoggerFactory.getLogger(CurrencyRateServiceImpl.class);
     private static final String API_URL = "https://www.nbkr.kg/XML/daily.xml";
 
-    @Inject
-    private CurrencyRateRepository currencyRateRepository;
-
     @Override
     @Transactional
     public void updateRates() {
         try {
-            log.info("Загрузка курсов валют с НБКР!");
+            log.info("Loading currency rates from NBKR...");
 
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
             DocumentBuilder builder = factory.newDocumentBuilder();
@@ -52,18 +54,17 @@ public class CurrencyRateServiceImpl implements CurrencyRateService {
                     BigDecimal rate = new BigDecimal(
                             getTagValue(el, "Value").replace(",", "."));
 
-                    CurrencyRate existing =
-                            Query.of(CurrencyRate.class)
-                                    .filter("self.rateDate = :date AND self.code = :code")
-                                    .bind("date", rateDate)
-                                    .bind("code", code)
-                                    .fetchOne();
+                    CurrencyRate existing = Query.of(CurrencyRate.class)
+                            .filter("self.rateDate = :date AND self.code = :code")
+                            .bind("date", rateDate)
+                            .bind("code", code)
+                            .fetchOne();
 
                     if (existing != null) {
                         existing.setRate(rate);
                         existing.setNominal(nominal);
                         existing.setName(name);
-                        currencyRateRepository.save(existing);
+                        existing.save();
                         updated++;
                     } else {
                         CurrencyRate cr = new CurrencyRate();
@@ -72,16 +73,26 @@ public class CurrencyRateServiceImpl implements CurrencyRateService {
                         cr.setNominal(nominal);
                         cr.setRate(rate);
                         cr.setRateDate(rateDate);
-                        currencyRateRepository.save(cr);
+                        cr.save();
                         created++;
                     }
                 }
-                log.info("Готово. Создано: {}, обновлено: {}", created, updated);
+                log.info("Done. Created: {}, Updated: {}", created, updated);
             }
         } catch (Exception e) {
-            log.error("Ошибка загрузки курсов: {}", e.getMessage(), e);
+            log.error("Error loading currency rates: {}", e.getMessage(), e);
             throw new RuntimeException(e);
         }
+    }
+
+    @Override
+    public Map<String, BigDecimal> convertFromKgs(double amountInKgs) {
+        return Map.of();
+    }
+
+    @Override
+    public BigDecimal convertFromKgsTo(double amountInKgs, String targetCurrency) {
+        return null;
     }
 
     private String getTagValue(Element el, String tagName) {

@@ -7,11 +7,11 @@
     <module name="currency" package="com.axelor.apps.currency.db"/>
 
     <entity name="CurrencyRate">
-        <string name="code" title="Kod valyuty" required="true"/>
-        <string name="name" title="Naimenovanie"/>
+        <string name="code" title="Code" required="true"/>
+        <string name="name" title="Name"/>
         <integer name="nominal" title="Nominal"/>
-        <decimal name="rate" title="Kurs KGS" precision="18" scale="6"/>
-        <date name="rateDate" title="Data kursa" required="true"/>
+        <decimal name="rate" title="Rate KGS" precision="18" scale="6"/>
+        <date name="rateDate" title="Rate Date" required="true"/>
         <unique-constraint columns="code,rateDate"/>
     </entity>
 
